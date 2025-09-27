@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperLotto Plus Number Picker</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.5/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #333;
+    }
+    
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+        color: white;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .header p {
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+    
+    .card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        padding: 30px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(10px);
+    }
+    
+    .nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-secondary {
+        background: #f8f9fa;
+        color: #6c757d;
+        border: 2px solid #e9ecef;
+    }
+    
+    .btn-secondary:hover {
+        background: #e9ecef;
+        border-color: #dee2e6;
+    }
+    
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: #c82333;
+        transform: translateY(-1px);
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #555;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .numbers-display {
+        text-align: center;
+        margin: 30px 0;
+    }
+    
+    .main-numbers {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .number-ball {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: white;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .mega-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    }
+    
+    .stats {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 15px;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #667eea;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-top: 4px;
+    }
+    
+    .history-list {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    
+    .history-item {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-left: 4px solid #667eea;
+    }
+    
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    .timestamp {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+    
+    .comparison-result {
+        background: #d4edda;
+        color: #155724;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    
+    .alert {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    
+    .alert-danger {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    
+    .alert-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #6c757d;
+    }
+    
+    .empty-state h3 {
+        margin-bottom: 10px;
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .card {
+            padding: 20px;
+        }
+        
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        
+        .nav-buttons {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+        }
+        
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div id="root"></div>
+
+```
+<script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Utility functions
+    const generateUUID = () => {
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            const r = Math.random() * 16 | 0;
+            const v = c === 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    };
+
+    const formatDate = (date) => {
+        return new Intl.DateTimeFormat('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        }).format(date);
+    };
+
+    // Validation and generation functions
+    const isValidCombination = (numbers) => {
+        const sorted = [...numbers].sort((a, b) => a - b);
+        const sum = numbers.reduce((a, b) => a + b, 0);
+        const span = Math.max(...numbers) - Math.min(...numbers);
+        const evens = numbers.filter(n => n % 2 === 0).length;
+        
+        // Count maximum consecutive numbers
+        let consecutives = 1;
+        let currentStreak = 1;
+        for (let i = 1; i < sorted.length; i++) {
+            if (sorted[i] === sorted[i-1] + 1) {
+                currentStreak++;
+            } else {
+                consecutives = Math.max(consecutives, currentStreak);
+                currentStreak = 1;
+            }
+        }
+        consecutives = Math.max(consecutives, currentStreak);
+        
+        const high = numbers.filter(n => n > 23).length;
+        const low = numbers.filter(n => n <= 23).length;
+        
+        return sum >= 70 && sum <= 170 &&
+               span >= 15 && span <= 50 &&
+               evens >= 1 && evens <= 4 &&
+               consecutives <= 3 &&
+               high >= 2 && low >= 1;
+    };
+
+    const generateMegaNumber = (weighted = true) => {
+        if (weighted && Math.random() < 0.7) {
+            // 70% chance for 5-22
+            return Math.floor(Math.random() * 18) + 5;
+        } else {
+            // 30% chance for 1-4 or 23-27
+            if (Math.random() < 0.5) {
+                return Math.floor(Math.random() * 4) + 1; // 1-4
+            } else {
+                return Math.floor(Math.random() * 5) + 23; // 23-27
+            }
+        }
+    };
+
+    const generateNumbers = (rootNumbers = []) => {
+        const maxAttempts = 100;
+        let attempts = 0;
+        
+        while (attempts < maxAttempts) {
+            attempts++;
+            
+            // Generate remaining numbers
+            const availableNumbers = [];
+            for (let i = 1; i <= 47; i++) {
+                if (!rootNumbers.includes(i)) {
+                    availableNumbers.push(i);
+                }
+            }
+            
+            const needCount = 5 - rootNumbers.length;
+            const selectedNumbers = [...rootNumbers];
+            
+            // Randomly select remaining numbers
+            for (let i = 0; i < needCount; i++) {
+                const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+                selectedNumbers.push(availableNumbers.splice(randomIndex, 1)[0]);
+            }
+            
+            if (isValidCombination(selectedNumbers)) {
+                return {
+                    mainNumbers: selectedNumbers.sort((a, b) => a - b),
+                    megaNumber: generateMegaNumber()
+                };
+            }
+        }
+        
+        return null; // Failed to generate valid combination
+    };
+
+    const calculateStats = (numbers) => {
+        const sum = numbers.reduce((a, b) => a + b, 0);
+        const span = Math.max(...numbers) - Math.min(...numbers);
+        const evens = numbers.filter(n => n % 2 === 0).length;
+        
+        // Calculate consecutive numbers
+        const sorted = [...numbers].sort((a, b) => a - b);
+        let consecutives = 1;
+        let currentStreak = 1;
+        for (let i = 1; i < sorted.length; i++) {
+            if (sorted[i] === sorted[i-1] + 1) {
+                currentStreak++;
+            } else {
+                consecutives = Math.max(consecutives, currentStreak);
+                currentStreak = 1;
+            }
+        }
+        consecutives = Math.max(consecutives, currentStreak);
+        
+        return { sum, span, evens, consecutives };
+    };
+
+    const compareNumbers = (selection, winningDraw) => {
+        const mainMatches = selection.mainNumbers.filter(num => 
+            winningDraw.mainNumbers.includes(num)
+        ).length;
+        
+        const megaMatch = selection.megaNumber === winningDraw.megaNumber;
+        
+        return { mainMatches, megaMatch };
+    };
+
+    // Main App Component
+    const SuperLottoApp = () => {
+        const [currentView, setCurrentView] = useState('home');
+        const [rootNumber1, setRootNumber1] = useState('');
+        const [rootNumber2, setRootNumber2] = useState('');
+        const [generatedNumbers, setGeneratedNumbers] = useState(null);
+        const [savedSelections, setSavedSelections] = useState([]);
+        const [winningDraws, setWinningDraws] = useState([]);
+        const [message, setMessage] = useState('');
+        const [messageType, setMessageType] = useState('');
+        
+        // Form states for winning draw input
+        const [winningMain, setWinningMain] = useState(['', '', '', '', '']);
+        const [winningMega, setWinningMega] = useState('');
+        const [winningDate, setWinningDate] = useState('');
+
+        useEffect(() => {
+            // Load data
+            try {
+                const selections = localStorage.getItem('superlotto-selections');
+                const draws = localStorage.getItem('superlotto-draws');
+                
+                if (selections) {
+                    setSavedSelections(JSON.parse(selections));
+                }
+                
+                if (draws) {
+                    setWinningDraws(JSON.parse(draws));
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }, []);
+
+        const saveToStorage = (key, data) => {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (error) {
+                console.error('Error saving data:', error);
+            }
+        };
+
+        const showMessage = (msg, type = 'info') => {
+            setMessage(msg);
+            setMessageType(type);
+            setTimeout(() => setMessage(''), 5000);
+        };
+
+        const handleGenerate = () => {
+            const rootNumbers = [];
+            
+            if (rootNumber1) {
+                const num1 = parseInt(rootNumber1);
+                if (num1 < 1 || num1 > 47) {
+                    showMessage('Root numbers must be between 1 and 47', 'danger');
+                    return;
+                }
+                rootNumbers.push(num1);
+            }
+            
+            if (rootNumber2) {
+                const num2 = parseInt(rootNumber2);
+                if (num2 < 1 || num2 > 47) {
+                    showMessage('Root numbers must be between 1 and 47', 'danger');
+                    return;
+                }
+                if (rootNumbers.includes(num2)) {
+                    showMessage('Root numbers must be different', 'danger');
+                    return;
+                }
+                rootNumbers.push(num2);
+            }
+
+            const result = generateNumbers(rootNumbers);
+            
+            if (result) {
+                setGeneratedNumbers(result);
+                setCurrentView('results');
+                showMessage('Numbers generated successfully!', 'success');
+            } else {
+                showMessage('Unable to generate valid combination with these root numbers. Try different ones.', 'danger');
+            }
+        };
+
+        const handleSave = () => {
+            if (!generatedNumbers) return;
+            
+            const newSelection = {
+                id: generateUUID(),
+                timestamp: new Date().toISOString(),
+                mainNumbers: generatedNumbers.mainNumbers,
+                megaNumber: generatedNumbers.megaNumber
+            };
+            
+            const updated = [...savedSelections, newSelection];
+            setSavedSelections(updated);
+            saveToStorage('superlotto-selections', updated);
+            showMessage('Numbers saved successfully!', 'success');
+        };
+
+        const handleAddWinningDraw = () => {
+            // Validate winning numbers
+            const mainNumbers = winningMain.map(num => parseInt(num)).filter(num => !isNaN(num));
+            const mega = parseInt(winningMega);
+            
+            if (mainNumbers.length !== 5 || mainNumbers.some(num => num < 1 || num > 47)) {
+                showMessage('Please enter 5 valid main numbers (1-47)', 'danger');
+                return;
+            }
+            
+            if (isNaN(mega) || mega < 1 || mega > 27) {
+                showMessage('Please enter a valid Mega number (1-27)', 'danger');
+                return;
+            }
+            
+            // Check for duplicates in main numbers
+            if (new Set(mainNumbers).size !== 5) {
+                showMessage('Main numbers must be unique', 'danger');
+                return;
+            }
+            
+            const newDraw = {
+                id: generateUUID(),
+                timestamp: new Date().toISOString(),
+                mainNumbers: mainNumbers.sort((a, b) => a - b),
+                megaNumber: mega,
+                date: winningDate || new Date().toISOString().split('T')[0]
+            };
+            
+            const updated = [...winningDraws, newDraw];
+            setWinningDraws(updated);
+            saveToStorage('superlotto-draws', updated);
+            
+            // Clear form
+            setWinningMain(['', '', '', '', '']);
+            setWinningMega('');
+            setWinningDate('');
+            
+            showMessage('Winning draw added successfully!', 'success');
+        };
+
+        const deleteSelection = (id) => {
+            const updated = savedSelections.filter(sel => sel.id !== id);
+            setSavedSelections(updated);
+            saveToStorage('superlotto-selections', updated);
+            showMessage('Selection deleted', 'info');
+        };
+
+        const deleteDraw = (id) => {
+            const updated = winningDraws.filter(draw => draw.id !== id);
+            setWinningDraws(updated);
+            saveToStorage('superlotto-draws', updated);
+            showMessage('Winning draw deleted', 'info');
+        };
+
+        const renderHome = () => (
+            <div className="card">
+                <h2 style={{marginBottom: '20px', textAlign: 'center'}}>Generate Numbers</h2>
+                <div className="form-group">
+                    <label>Root Numbers (Optional - Choose 1 or 2 numbers from 1-47)</label>
+                    <div className="form-row">
+                        <input
+                            type="number"
+                            className="form-control"
+                            placeholder="First root number"
+                            min="1"
+                            max="47"
+                            value={rootNumber1}
+                            onChange={(e) => setRootNumber1(e.target.value)}
+                        />
+                        <input
+                            type="number"
+                            className="form-control"
+                            placeholder="Second root number"
+                            min="1"
+                            max="47"
+                            value={rootNumber2}
+                            onChange={(e) => setRootNumber2(e.target.value)}
+                        />
+                    </div>
+                </div>
+                <button className="btn btn-primary" onClick={handleGenerate} style={{width: '100%', padding: '15px'}}>
+                    Generate Numbers
+                </button>
+            </div>
+        );
+
+        const renderResults = () => {
+            if (!generatedNumbers) return null;
+            
+            const stats = calculateStats(generatedNumbers.mainNumbers);
+            
+            return (
+                <div className="card">
+                    <h2 style={{marginBottom: '20px', textAlign: 'center'}}>Generated Numbers</h2>
+                    
+                    <div className="numbers-display">
+                        <div style={{marginBottom: '15px'}}>
+                            <h3>Main Numbers</h3>
+                            <div className="main-numbers">
+                                {generatedNumbers.mainNumbers.map((num, index) => (
+                                    <div key={index} className="number-ball">{num}</div>
+                                ))}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3>Mega Number</h3>
+                            <div style={{display: 'flex', justifyContent: 'center'}}>
+                                <div className="number-ball mega-number">{generatedNumbers.megaNumber}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div className="stats">
+                        <h3 style={{marginBottom: '15px', textAlign: 'center'}}>Statistics</h3>
+                        <div className="stats-grid">
+                            <div className="stat-item">
+                                <div className="stat-value">{stats.sum}</div>
+                                <div className="stat-label">Sum</div>
+                            </div>
+                            <div className="stat-item">
+                                <div className="stat-value">{stats.span}</div>
+                                <div className="stat-label">Span</div>
+                            </div>
+                            <div className="stat-item">
+                                <div className="stat-value">{stats.evens}</div>
+                                <div className="stat-label">Evens</div>
+                            </div>
+                            <div className="stat-item">
+                                <div className="stat-value">{stats.consecutives}</div>
+                                <div className="stat-label">Max Consecutive</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style={{display: 'flex', gap: '10px', marginTop: '20px'}}>
+                        <button className="btn btn-primary" onClick={handleSave} style={{flex: 1}}>
+                            Save Combination
+                        </button>
+                        <button className="btn btn-secondary" onClick={() => setCurrentView('home')} style={{flex: 1}}>
+                            Generate Another
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        const renderHistory = () => (
+            <div className="card">
+                <h2 style={{marginBottom: '20px'}}>History & Comparison</h2>
+                
+                {/* Add Winning Draw Form */}
+                <div style={{marginBottom: '30px', padding: '20px', background: '#f8f9fa', borderRadius: '10px'}}>
+                    <h3 style={{marginBottom: '15px'}}>Add Winning Draw</h3>
+                    <div className="form-group">
+                        <label>Main Numbers (5 numbers from 1-47)</label>
+                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '10px'}}>
+                            {winningMain.map((num, index) => (
+                                <input
+                                    key={index}
+                                    type="number"
+                                    className="form-control"
+                                    placeholder={`#${index + 1}`}
+                                    min="1"
+                                    max="47"
+                                    value={num}
+                                    onChange={(e) => {
+                                        const newMain = [...winningMain];
+                                        newMain[index] = e.target.value;
+                                        setWinningMain(newMain);
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                    <div className="form-row">
+                        <div className="form-group">
+                            <label>Mega Number (1-27)</label>
+                            <input
+                                type="number"
+                                className="form-control"
+                                min="1"
+                                max="27"
+                                value={winningMega}
+                                onChange={(e) => setWinningMega(e.target.value)}
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label>Draw Date (Optional)</label>
+                            <input
+                                type="date"
+                                className="form-control"
+                                value={winningDate}
+                                onChange={(e) => setWinningDate(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                    <button className="btn btn-primary" onClick={handleAddWinningDraw}>
+                        Add Winning Draw
+                    </button>
+                </div>
+
+                {/* Winning Draws */}
+                {winningDraws.length > 0 && (
+                    <div style={{marginBottom: '30px'}}>
+                        <h3>Winning Draws</h3>
+                        <div className="history-list">
+                            {winningDraws.map(draw => (
+                                <div key={draw.id} className="history-item">
+                                    <div className="history-header">
+                                        <span className="timestamp">
+                                            {draw.date} - Added {formatDate(new Date(draw.timestamp))}
+                                        </span>
+                                        <button 
+                                            className="btn btn-danger"
+                                            style={{padding: '5px 10px', fontSize: '0.8rem'}}
+                                            onClick={() => deleteDraw(draw.id)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                    <div className="main-numbers" style={{justifyContent: 'flex-start'}}>
+                                        {draw.mainNumbers.map((num, index) => (
+                                            <div key={index} className="number-ball" style={{width: '35px', height: '35px', fontSize: '0.9rem'}}>
+                                                {num}
+                                            </div>
+                                        ))}
+                                        <div className="number-ball mega-number" style={{width: '35px', height: '35px', fontSize: '0.9rem', marginLeft: '10px'}}>
+                                            {draw.megaNumber}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {/* Saved Selections */}
+                <h3>Your Saved Selections</h3>
+                {savedSelections.length === 0 ? (
+                    <div className="empty-state">
+                        <h3>No saved selections</h3>
+                        <p>Generate and save some number combinations to see them here.</p>
+                    </div>
+                ) : (
+                    <div className="history-list">
+                        {savedSelections.map(selection => {
+                            const comparisons = winningDraws.map(draw => ({
+                                draw,
+                                result: compareNumbers(selection, draw)
+                            }));
+                            
+                            return (
+                                <div key={selection.id} className="history-item">
+                                    <div className="history-header">
+                                        <span className="timestamp">{formatDate(new Date(selection.timestamp))}</span>
+                                        <button 
+                                            className="btn btn-danger"
+                                            style={{padding: '5px 10px', fontSize: '0.8rem'}}
+                                            onClick={() => deleteSelection(selection.id)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                    <div className="main-numbers" style={{justifyContent: 'flex-start', marginBottom: '10px'}}>
+                                        {selection.mainNumbers.map((num, index) => (
+                                            <div key={index} className="number-ball" style={{width: '35px', height: '35px', fontSize: '0.9rem'}}>
+                                                {num}
+                                            </div>
+                                        ))}
+                                        <div className="number-ball mega-number" style={{width: '35px', height: '35px', fontSize: '0.9rem', marginLeft: '10px'}}>
+                                            {selection.megaNumber}
+                                        </div>
+                                    </div>
+                                    
+                                    {comparisons.length > 0 && (
+                                        <div>
+                                            <strong>Comparisons:</strong>
+                                            {comparisons.map((comp, index) => (
+                                                <div key={index} className="comparison-result" style={{margin: '5px 0'}}>
+                                                    {comp.draw.date}: Matched {comp.result.mainMatches} main{comp.result.megaMatch ? ' + Mega' : ', no Mega'}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+            </div>
+        );
+
+        return (
+            <div className="container">
+                <div className="header">
+                    <h1>SuperLotto Plus Number Picker</h1>
+                    <p>California SuperLotto Plus Analysis Tool</p>
+                </div>
+
+                {message && (
+                    <div className={`alert alert-${messageType}`}>
+                        {message}
+                    </div>
+                )}
+
+                <div className="nav-buttons">
+                    <button 
+                        className={`btn ${currentView === 'home' ? 'btn-primary' : 'btn-secondary'}`}
+                        onClick={() => setCurrentView('home')}
+                    >
+                        Generate Numbers
+                    </button>
+                    {generatedNumbers && (
+                        <button 
+                            className={`btn ${currentView === 'results' ? 'btn-primary' : 'btn-secondary'}`}
+                            onClick={() => setCurrentView('results')}
+                        >
+                            View Results
+                        </button>
+                    )}
+                    <button 
+                        className={`btn ${currentView === 'history' ? 'btn-primary' : 'btn-secondary'}`}
+                        onClick={() => setCurrentView('history')}
+                    >
+                        History & Compare
+                    </button>
+                </div>
+
+                {currentView === 'home' && renderHome()}
+                {currentView === 'results' && renderResults()}
+                {currentView === 'history' && renderHistory()}
+
+                <div style={{marginTop: 'auto', paddingTop: '30px', textAlign: 'center', color: 'rgba(255,255,255,0.8)'}}>
+                    <p style={{fontSize: '0.9rem'}}>
+                        For analysis purposes only. Not affiliated with California Lottery.
+                    </p>
+                </div>
+            </div>
+        );
+    };
+
+    ReactDOM.render(<SuperLottoApp />, document.getElementById('root'));
+</script>
+```
+
+</body>
+</html>
